@@ -1,0 +1,6 @@
+{
+  "name": "To'y Taklifnomasi",
+  "description": "Diyorbek va Fotimaxonning baxt oqshomiga taklifnoma yuborish uchun raqamli elektron taklifnoma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

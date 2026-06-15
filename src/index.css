@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Marck+Script&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-cursive: "Alex Brush", cursive;
+  --font-handwritten: "Marck Script", cursive;
+  --font-sans: "Montserrat", sans-serif;
+}
+
+/* Custom styles for wedding theme */
+body {
+  font-family: var(--font-sans);
+  background-color: #fcfbf7;
+  color: #3d3b36;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fbfaf5;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 3px;
+}
+
+/* Subtle animations */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.pulsing-arrow {
+  animation: pulse-slow 2s infinite ease-in-out;
+}
+
