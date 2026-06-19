@@ -6,15 +6,26 @@ interface MusicPlayerProps {
   autoPlay?: boolean;
 }
 
+// Function to convert user/preset Dropbox url to direct streaming raw format
+function getDirectAudioUrl(url: string | undefined | null): string {
+  if (!url) return "";
+  let directUrl = url.trim();
+  if (directUrl.includes("dropbox.com")) {
+    // Standard direct streaming format on Dropbox is raw=1
+    directUrl = directUrl.replace(/dl=1/g, "raw=1").replace(/dl=0/g, "raw=1");
+    // Ensure raw=1 is added
+    if (!directUrl.includes("raw=1")) {
+      const separator = directUrl.includes("?") ? "&" : "?";
+      directUrl = `${directUrl}${separator}raw=1`;
+    }
+  }
+  return directUrl;
+}
+
 const PRESET_TRACKS = [
   {
-    name: "Nafis To'y Sadosi (Klassik)",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
-    desc: "Yashnab turgan milliy lirik torli cholg'u kuyi"
-  },
-  {
     name: "Sehrli Skripka Kuyi",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+    url: "https://www.dropbox.com/scl/fi/fo0ltac892ip359zqy210/01-Aytekin-Ayta-al-ku-u-Jener-k.mp4?rlkey=1gckjv8r7ypoprrmjg2dmcrwd&st=7mpbezbb&raw=1",
     desc: "Sokin, mayin va romantik to'y jozibasi"
   }
 ];
@@ -31,49 +42,80 @@ export default function MusicAndControls({ autoPlay = false }: MusicPlayerProps)
   
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Initialize and track changes of audio URL
+  // Sync isPlaying and isMuted states directly with HTMLAudioElement
   useEffect(() => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-    }
-    
-    const audio = new Audio(audioUrl);
-    audio.loop = true;
-    audio.volume = isMuted ? 0 : 0.6;
-    audioRef.current = audio;
+    const audio = audioRef.current;
+    if (!audio) return;
 
-    // Auto play if already playing
+    audio.volume = isMuted ? 0 : 0.6;
+    audio.muted = isMuted;
+
     if (isPlaying) {
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.catch((e) => {
           console.log("Autoplay blocked/handled:", e);
-          setIsPlaying(false);
         });
       }
+    } else {
+      audio.pause();
     }
+  }, [isPlaying, isMuted, audioUrl]);
+
+  // Expose a global direct play handler for synchronous call in the mobile user's click gesture
+  useEffect(() => {
+    const startAudioNow = () => {
+      const audio = audioRef.current;
+      if (audio) {
+        audio.volume = isMuted ? 0 : 0.6;
+        audio.muted = isMuted;
+        
+        // Force refresh the source loader context
+        audio.load();
+
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              setIsPlaying(true);
+              setErrorText("");
+            })
+            .catch((err) => {
+              console.error("Direct play wedding music failed:", err);
+              setErrorText("Musiqa yuklanmadi. Havolani tekshiring.");
+              setIsPlaying(false);
+            });
+        }
+      }
+    };
+
+    (window as any).playWeddingMusicDirect = startAudioNow;
+    window.addEventListener("playWeddingMusic", startAudioNow);
 
     return () => {
-      audio.pause();
+      delete (window as any).playWeddingMusicDirect;
+      window.removeEventListener("playWeddingMusic", startAudioNow);
     };
-  }, [audioUrl]);
+  }, [audioUrl, isMuted]);
 
-  // Adjust volume / mute
+  // Adjust volume / mute dynamically
   useEffect(() => {
     if (audioRef.current) {
       audioRef.current.volume = isMuted ? 0 : 0.6;
+      audioRef.current.muted = isMuted;
     }
   }, [isMuted]);
 
-  // Control Play / Pause
+  // Control Play / Pause manual switcher
   const togglePlay = () => {
-    if (!audioRef.current) return;
+    const audio = audioRef.current;
+    if (!audio) return;
 
     if (isPlaying) {
-      audioRef.current.pause();
+      audio.pause();
       setIsPlaying(false);
     } else {
-      const playPromise = audioRef.current.play();
+      const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise
           .then(() => {
@@ -81,7 +123,7 @@ export default function MusicAndControls({ autoPlay = false }: MusicPlayerProps)
             setErrorText("");
           })
           .catch((e) => {
-            console.error("Audio play failed:", e);
+            console.error("Audio manual play failed:", e);
             setErrorText("Musiqa yuklanmadi. Havolani tekshiring.");
             setIsPlaying(false);
           });
@@ -119,22 +161,6 @@ export default function MusicAndControls({ autoPlay = false }: MusicPlayerProps)
     setErrorText("");
     setShowConfig(false);
   };
-
-  // Listen to door opening / custom invitation open event to trigger background music
-  useEffect(() => {
-    const handleStartWeddingMusic = () => {
-      if (audioRef.current && !isPlaying) {
-        audioRef.current.play()
-          .then(() => setIsPlaying(true))
-          .catch(err => console.log("Audio trigger failed:", err));
-      }
-    };
-
-    window.addEventListener("playWeddingMusic", handleStartWeddingMusic);
-    return () => {
-      window.removeEventListener("playWeddingMusic", handleStartWeddingMusic);
-    };
-  }, [isPlaying]);
 
   return (
     <div id="wedding-music-player" className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2 font-sans animate-fade-in">
@@ -311,6 +337,17 @@ export default function MusicAndControls({ autoPlay = false }: MusicPlayerProps)
         </div>
 
       </div>
+
+      {/* Hidden high-compatibility HTML5 Audio Element */}
+      <audio
+        ref={audioRef}
+        src={getDirectAudioUrl(audioUrl)}
+        loop
+        playsInline
+        preload="auto"
+        className="hidden"
+        style={{ display: "none" }}
+      />
     </div>
   );
 }

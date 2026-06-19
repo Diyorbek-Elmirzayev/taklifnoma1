@@ -17,8 +17,13 @@ export default function CoverPage({ onOpen, guestName }: CoverPageProps) {
     setIsOpened(true);
     setHasInteracted(true);
     
-    // Dispatch custom event to trigger background music player synchronously
-    window.dispatchEvent(new CustomEvent("playWeddingMusic"));
+    // Attempt direct synchronous playback under the mobile user click context
+    if (typeof (window as any).playWeddingMusicDirect === "function") {
+      (window as any).playWeddingMusicDirect();
+    } else {
+      // Fallback custom event
+      window.dispatchEvent(new CustomEvent("playWeddingMusic"));
+    }
 
     // Give 2 seconds for the majestic 3D door swing open animation before scrolling to the main content
     setTimeout(() => {

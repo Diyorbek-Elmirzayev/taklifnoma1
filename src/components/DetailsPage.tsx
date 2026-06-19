@@ -13,8 +13,8 @@ interface TimeLeft {
 
 export default function DetailsPage() {
   const weddingDate = new Promise<Date>((resolve) => {
-    // 2026-07-08T18:00:00 (July 8, 2026 at 18:00 inside Kasbi)
-    resolve(new Date("2026-07-08T18:00:00"));
+    // 2026-07-08T19:00:00 (July 8, 2026 at 19:00 inside Kasbi)
+    resolve(new Date("2026-07-08T19:00:00"));
   });
 
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
@@ -27,7 +27,7 @@ export default function DetailsPage() {
 
   useEffect(() => {
     const calculateTime = () => {
-      const target = new Date("2026-07-08T18:00:00").getTime();
+      const target = new Date("2026-07-08T19:00:00").getTime();
       const now = new Date().getTime();
       const difference = target - now;
 
@@ -67,7 +67,9 @@ export default function DetailsPage() {
           <h2 className="text-4xl font-serif text-[#3d3d3d] mt-4 font-semibold tracking-tight">
             08 -Iyul, 2026-Yil
           </h2>
-          <p className="text-xs text-stone-500 font-medium italic mt-1">Chorshanba kuni</p>
+          <p className="text-sm text-stone-500 font-medium italic mt-2">
+            Chorshanba kuni, soat <span className="text-[#b49e6a] font-bold font-sans text-base not-italic">19:00</span> da
+          </p>
         </div>
 
         {/* Real-time Countdown Timer Frame */}

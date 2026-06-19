@@ -6,6 +6,8 @@ import DetailsPage from "./components/DetailsPage";
 import MapPage from "./components/MapPage";
 import MusicAndControls from "./components/MusicAndControls";
 import { Calendar, MapPin, Heart } from "lucide-react";
+import weddingCrescentMoon from "./assets/images/wedding_crescent_moon_1781764168322.jpg";
+import weddingFlowerRibbon from "./assets/images/wedding_flower_ribbon_1781764190184.jpg";
 
 export default function App() {
   const [isOpened, setIsOpened] = useState(false);
@@ -100,21 +102,103 @@ export default function App() {
               <MapPage />
             </main>
 
-            {/* PERSISTENT FOOTER */}
-            <footer className="w-full bg-[#fdfbf7] py-14 px-6 text-center text-stone-600 border-t border-[#b49e6a]/30 select-none z-10 relative">
-              <div className="max-w-lg mx-auto flex flex-col items-center gap-4">
-                <span className="text-2xl font-serif text-[#3d3d3d]">Diyorbek va Fotimaxon</span>
+            {/* PERSISTENT ELEVATED INVITER DETAIL / FOOTER DESIGNED ACCORDING TO USER'S UPLOADED IMAGE */}
+            <footer id="wedding-invitation-footer" className="w-full bg-[#fdfbf7] py-20 px-4 text-center border-t border-[#b49e6a]/20 z-10 relative overflow-hidden select-none flex flex-col items-center">
+              
+              {/* Star sparkles floating around the footer resembling the uploaded design */}
+              <div className="absolute top-10 left-10 text-[#b49e6a]/40 text-sm animate-pulse">✦</div>
+              <div className="absolute top-24 right-12 text-[#b49e6a]/30 text-lg animate-pulse delay-700">✦</div>
+              <div className="absolute bottom-20 left-8 text-[#b49e6a]/30 text-base animate-pulse">✦</div>
+              <div className="absolute bottom-36 right-16 text-[#b49e6a]/40 text-xs animate-pulse delay-500">✦</div>
+              
+              {/* Outer symmetry header resembling the gold geometric lines in the image */}
+              <div className="flex items-center gap-3 mb-10 opacity-70">
+                <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#b49e6a]" />
+                <span className="text-amber-700 text-xs">◆ ✦ ◆</span>
+                <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#b49e6a]" />
+              </div>
+
+              {/* CARD CONTAINER WITH DOUBLE GOLD & DOTED/DASHED BORDER FRAME */}
+              <div className="w-full max-w-[340px] xs:max-w-md bg-white border border-[#b49e6a]/50 rounded-[32px] p-6 sm:p-8 pt-16 pb-12 shadow-[0_15px_45px_rgba(180,158,106,0.04)] relative flex flex-col items-center gap-5 my-4">
                 
-                <div className="h-[1px] w-12 bg-[#b49e6a] mx-auto mt-1 mb-2"></div>
-                
-                <p className="text-[11px] text-stone-500 leading-relaxed max-w-sm uppercase tracking-widest font-sans font-bold">
-                  Baxtli kunimizda quvonchimizga sherik bo'lganingiz va bizni chorlagan duolaringiz uchun cheksiz samimiy tashakkurimizni izhor etamiz!
-                </p>
-                
-                <div className="text-[9px] uppercase tracking-widest text-[#b49e6a] font-bold mt-4">
-                  Nikoh To'yi • Kasbi Tumani • 08.07.2026
+                {/* OVERLAPPING TOP FLOWER RIBBON BOUQUET WITH GREEN RIBBON DETAILED AS SEEN IN THE IMAGE */}
+                <div className="absolute -top-12 left-1/2 -translate-x-1/2 w-28 h-28 pointer-events-none drop-shadow-md">
+                  <img 
+                    src={weddingFlowerRibbon} 
+                    alt="Gullar va tasma" 
+                    className="w-full h-full object-contain mix-blend-multiply" 
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+
+                {/* Left/Right elegant leaf SVG vine accents to frame the top gracefully */}
+                <span className="absolute top-3 left-4 text-[#b49e6a]/30 text-lg select-none">✿</span>
+                <span className="absolute top-3 right-4 text-[#b49e6a]/30 text-lg select-none">✿</span>
+
+                {/* Inner dashed gold border element */}
+                <div className="absolute inset-2 border border-dashed border-[#b49e6a]/25 rounded-[26px] pointer-events-none" />
+
+                {/* Small sparkler dots for vintage invitation feel in the corners */}
+                <div className="absolute bottom-4 left-4 text-[#b49e6a] text-xs">✦</div>
+                <div className="absolute bottom-4 right-4 text-[#b49e6a] text-xs">✦</div>
+
+                {/* Main Card Content */}
+                <span className="text-[10px] sm:text-xs tracking-[0.25em] text-[#b49e6a] font-bold uppercase font-sans mt-2">
+                  Hurmat va ehtirom ila
+                </span>
+
+                <h2 
+                  style={{ fontFamily: 'var(--font-cursive)' }}
+                  className="text-[#144230] text-4xl sm:text-5xl leading-tight py-1 my-1 text-center font-normal break-words max-w-[90%] select-text"
+                >
+                  Elmirzayevlar oilasi
+                </h2>
+
+                <div className="flex flex-col gap-1 text-stone-500 font-serif italic text-xs leading-relaxed max-w-[270px]">
+                  <p>bu muborak kechani siz azizlar bilan</p>
+                  <p>birga nishonlashni iltimos etamiz</p>
+                </div>
+
+              </div>
+
+              {/* CENTER DIVIDER - 8-pointed gold star design from image */}
+              <div className="my-8 flex flex-col items-center gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="h-[1px] w-14 bg-stone-200" />
+                  <div className="w-8 h-8 rounded-full border border-[#b49e6a]/40 bg-white flex items-center justify-center p-1 shadow-sm">
+                    <div className="w-4 h-4 rounded bg-[#b49e6a]/20 border border-[#b49e6a]/60 rotate-45 flex items-center justify-center">
+                      <span className="text-[6px] text-[#b49e6a]">✦</span>
+                    </div>
+                  </div>
+                  <div className="h-[1px] w-14 bg-stone-200" />
                 </div>
               </div>
+
+              {/* BARAKALLAHU LAKUMA section */}
+              <div className="flex flex-col items-center text-center gap-2 mb-10 select-text">
+                <h3 className="font-serif italic text-[#b49e6a] text-xl font-medium tracking-wide">
+                  Barakallahu lakuma
+                </h3>
+                <p className="text-stone-400 font-serif italic text-[11px]">
+                  Allohning barakasi sizlarga bo'lsin
+                </p>
+              </div>
+
+              {/* TASHRIFINGIZNI KUTIB QOLAMIZ line */}
+              <h4 className="font-serif text-[#3d3d3d] text-[15px] sm:text-lg tracking-wider font-semibold mb-10 select-text">
+                Tashrifingizni kutib qolamiz!
+              </h4>
+
+              {/* WATERCOLOR FLOWERY CRESCENT MOON AS SEEN IN THE BOTTOM */}
+              <div className="w-36 h-36 mt-2 relative">
+                <img 
+                  src={weddingCrescentMoon} 
+                  alt="Hilol va Gulyor" 
+                  className="w-full h-full object-contain mix-blend-multiply"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+
             </footer>
 
             {/* FLOATING MOBILE BOTTOM NAVIGATION */}

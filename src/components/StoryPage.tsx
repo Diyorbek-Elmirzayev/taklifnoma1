@@ -72,7 +72,7 @@ export default function StoryPage() {
         </h1>
 
         <span className="text-[12px] uppercase tracking-[0.15em] text-[#5c5643] font-bold font-sans max-w-xs mt-1 leading-normal">
-          muborak nikoh kechasiga chin qalbdan chorlaymiz!
+          muborak nikoh kechasiga taklif etamiz
         </span>
 
         <div className="w-20 h-[1px] bg-[#b49e6a]/30 my-6" />
